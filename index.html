@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimple Studio - Photography Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .studio-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .studio-intro span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: letterFadeIn 0.5s forwards;
+        }
+        
+        @keyframes letterFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-out {
+            animation: fadeOut 1s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .gallery-item.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .navbar {
+            transform: translateY(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .navbar.visible {
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #f472b6, #ec4899);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .photo-card:hover .photo-overlay {
+            opacity: 1;
+        }
+        
+        .photo-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Intro Animation -->
+    <div class="studio-intro">
+        <div id="studio-text"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full bg-white shadow-md py-4 px-6 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold text-pink-600">DIMPLE STUDIO</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-pink-600 transition">Home</a>
+                <a href="#gallery" class="text-gray-700 hover:text-pink-600 transition">Gallery</a>
+                <a href="#about" class="text-gray-700 hover:text-pink-600 transition">About</a>
+                <a href="#experience" class="text-gray-700 hover:text-pink-600 transition">Experience</a>
+            </div>
+            <button class="md:hidden text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Rest of the website content remains the same as previous code -->
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center bg-black overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://placehold.co/1920x1080" alt="Professional photographer in action capturing portrait in a studio with soft lighting" class="w-full h-full object-cover opacity-70">
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 animate__animated animate__fadeInUp">Capturing Life's Precious Moments</h1>
+            <p class="text-xl text-white mb-8 max-w-2xl mx-auto animate__animated animate__fadeInUp animate__delay-1s">Professional photography services specializing in portraits, events, and creative projects.</p>
+            <button class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-8 rounded-full transition animate__animated animate__fadeInUp animate__delay-2s">
+                View Portfolio
+            </button>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Gallery</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Photo 1 -->
+                <div class="gallery-item photo-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-80">
+                        <img src="https://placehold.co/600x800" alt="Elegant black and white portrait of a woman with dramatic lighting" class="w-full h-full object-cover">
+                        <div class="photo-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold">Portrait Series</h3>
+                                <p class="text-gray-200">Elegant black & white</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 2 -->
+                <div class="gallery-item photo-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-80">
+                        <img src="https://placehold.co/600x800" alt="Couple engagement session at sunset with golden hour lighting on beach" class="w-full h-full object-cover">
+                        <div class="photo-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold">Engagement</h3>
+                                <p class="text-gray-200">Golden hour magic</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 3 -->
+                <div class="gallery-item photo-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-80">
+                        <img src="https://placehold.co/600x800" alt="Fashion model wearing designer clothes in urban setting with dynamic posing" class="w-full h-full object-cover">
+                        <div class="photo-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold">Fashion</h3>
+                                <p class="text-gray-200">Urban style showcase</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 4 -->
+                <div class="gallery-item photo-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-80">
+                        <img src="https://placehold.co/600x800" alt="Corporate headshot of business executive in professional attire with clean background" class="w-full h-full object-cover">
+                        <div class="photo-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold">Corporate</h3>
+                                <p class="text-gray-200">Professional headshots</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 5 -->
+                <div class="gallery-item photo-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-80">
+                        <img src="https://placehold.co/600x800" alt="Newborn baby photography with soft lighting and natural poses" class="w-full h-full object-cover">
+                        <div class="photo-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold">Newborn</h3>
+                                <p class="text-gray-200">Tender moments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Photo 6 -->
+                <div class="gallery-item photo-card rounded-xl overflow-hidden shadow-lg">
+                    <div class="relative h-80">
+                        <img src="https://placehold.co/600x800" alt="Dramatic black and white street photography capturing urban life with high contrast" class="w-full h-full object-cover">
+                        <div class="photo-overlay absolute inset-0 flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-xl font-bold">Street</h3>
+                                <p class="text-gray-200">Urban storytelling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://placehold.co/600x800" alt="Professional photographer with camera equipment in bright studio environment" class="rounded-xl shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6 section-title">About Dimple Studio</h2>
+                    <p class="text-gray-700 mb-4">
+                        Founded in 2015, Dimple Studio specializes in creating timeless photographic memories with a unique artistic vision. 
+                        Our approach combines technical excellence with creative storytelling.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        With over 8 years of professional experience, we've had the privilege of working with clients from all walks of life, 
+                        capturing everything from intimate family moments to high-profile corporate events.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center w-1/3">
+                            <h3 class="text-4xl font-bold text-pink-600">500+</h3>
+                            <p class="text-gray-600">Clients</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center w-1/3">
+                            <h3 class="text-4xl font-bold text-pink-600">50+</h3>
+                            <p class="text-gray-600">Events</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md text-center w-1/3">
+                            <h3 class="text-4xl font-bold text-pink-600">100%</h3>
+                            <p class="text-gray-600">Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 section-title">Experience</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-8 md:left-1/2 h-full w-0.5 bg-gray-300 transform -translate-x-1/2"></div>
+                    
+                    <!-- Experience 1 -->
+                    <div class="mb-12 flex items-start">
+                        <div class="hidden md:block md:w-1/2 pr-12 text-right">
+                            <h3 class="text-xl font-bold">Freelance Photographer</h3>
+                            <p class="text-gray-600">2015 - Present</p>
+                        </div>
+                        <div class="absolute left-8 md:left-1/2 flex items-center justify-center w-6 h-6 bg-pink-600 rounded-full transform -translate-x-1/2">
+                            <div class="w-3 h-3 bg-white rounded-full"></div>
+                        </div>
+                        <div class="ml-16 md:ml-0 md:w-1/2 pl-12">
+                            <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
+                                <h3 class="text-xl font-bold md:hidden mb-2">Freelance Photographer</h3>
+                                <p class="text-gray-600 md:hidden">2015 - Present</p>
+                                <p class="text-gray-700">
+                                    Independent photography work for clients across various industries including fashion, 
+                                    corporate, and personal branding. Developed strong post-processing skills and client management.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 2 -->
+                    <div class="mb-12 flex items-start">
+                        <div class="hidden md:block md:w-1/2 pr-12 text-right">
+                            <h3 class="text-xl font-bold">Lumina Studios</h3>
+                            <p class="text-gray-600">2018 - 2021</p>
+                        </div>
+                        <div class="absolute left-8 md:left-1/2 flex items-center justify-center w-6 h-6 bg-pink-600 rounded-full transform -translate-x-1/2">
+                            <div class="w-3 h-3 bg-white rounded-full"></div>
+                        </div>
+                        <div class="ml-16 md:ml-0 md:w-1/2 pl-12">
+                            <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
+                                <h3 class="text-xl font-bold md:hidden mb-2">Lumina Studios</h3>
+                                <p class="text-gray-600 md:hidden">2018 - 2021</p>
+                                <p class="text-gray-700">
+                                    Senior Photographer responsible for managing client sessions, directing shoots, 
+                                    and mentoring junior photographers. Expanded expertise in studio lighting techniques.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 3 -->
+                    <div class="mb-12 flex items-start">
+                        <div class="hidden md:block md:w-1/2 pr-12 text-right">
+                            <h3 class="text-xl font-bold">New Horizon Media</h3>
+                            <p class="text-gray-600">2012 - 2015</p>
+                        </div>
+                        <div class="absolute left-8 md:left-1/2 flex items-center justify-center w-6 h-6 bg-pink-600 rounded-full transform -translate-x-1/2">
+                            <div class="w-3 h-3 bg-white rounded-full"></div>
+                        </div>
+                        <div class="ml-16 md:ml-0 md:w-1/2 pl-12">
+                            <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
+                                <h3 class="text-xl font-bold md:hidden mb-2">New Horizon Media</h3>
+                                <p class="text-gray-600 md:hidden">2012 - 2015</p>
+                                <p class="text-gray-700">
+                                    Photography assistant learning the fundamentals of professional photography, 
+                                    equipment handling, and basic post-processing techniques.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-4">Dimple Studio</h3>
+                    <p class="text-gray-400 max-w-md">
+                        Creating beautiful photographic memories that last a lifetime. 
+                        Based in New York, available for travel worldwide.
+                    </p>
+                </div>
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-white transition">Gallery</a></li>
+        San<li><a href="#about" class="text-gray-400 hover:text-white transition">About</a></li>
+                        <li><a href="#experience" class="text-gray-400 hover:text-white transition">Experience</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Email: contact@dimplestudio.com</li>
+                        <li class="text-gray-400">Phone: (555) 123-4567</li>
+                        <li class="text-gray-400">Studio: 123 Art Ave, New York</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 Dimple Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Letter-by-letter animation for intro text
+        const studioText = "DIMPLE STUDIO";
+        const textContainer = document.getElementById('studio-text');
+        
+        // Create letter spans
+        studioText.split('').forEach((letter, index) => {
+            const span = document.createElement('span');
+            span.textContent = letter === ' ' ? ' ' : letter;
+            span.style.animationDelay = `${index * 0.1}s`;
+            textContainer.appendChild(span);
+        });
+        
+        // Start fade out after all letters are shown (delay = letter count * 0.1s + 0.5s)
+        setTimeout(() => {
+            document.querySelector('.studio-intro').classList.add('fade-out');
+            
+            // Show navbar after intro animation
+            setTimeout(() => {
+                document.querySelector('.navbar').classList.add('visible');
+            }, 500);
+        }, (studioText.length * 100) + 500);
+        
+        // Intersection observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Mobile menu toggle (would need additional implementation)
+        document.querySelector('button.md\\:hidden').addEventListener('click', () => {
+            // Implementation for mobile menu would go here
+            alert('Mobile menu would open here in a complete implementation');
+        });
+    </script>
+</body>
+</html>
